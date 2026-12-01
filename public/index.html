@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Datamosh Glitch Studio v2.6.0 | Pixel Sort, Byte-Bend &amp; 8-Bitplane Synthesizer</title>
+  <title>Datamosh Glitch Studio v2.7.0 | Pixel Sort, Byte-Bend &amp; 8-Bitplane Synthesizer</title>
   <meta name="description" content="Zero-egress in-browser and loopback Python workstation for datamosh slice displacement, luminance pixel sorting, header-safe JPEG byte-bending, true 8-bitplane slicing, Sierpinski XOR fractals, and optical-flow motion vectors.">
   <meta name="keywords" content="datamosh, glitch art, pixel sorting, jpeg byte bend, bitplane slicer, sierpinski xor, motion vectors, html5 canvas, mcp">
   <meta name="author" content="Neal Frazier Tech (@1nc0gn30)">
 
   <!-- OpenGraph -->
-  <meta property="og:title" content="Datamosh Glitch Studio v2.6.0 | Pixel Sort, Byte-Bend &amp; 8-Bitplane Synthesizer">
+  <meta property="og:title" content="Datamosh Glitch Studio v2.7.0 | Pixel Sort, Byte-Bend &amp; 8-Bitplane Synthesizer">
   <meta property="og:description" content="100% open-access local datamosh studio: pixel sorting, header-safe JPEG byte-bending, 8-bitplane slicing, Sierpinski XOR, optical flow, and PNG/WebP/WebM/JSON export.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datamosh-glitch-studio.netlify.app/">
   <meta property="og:image" content="https://datamosh-glitch-studio.netlify.app/assets/banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Datamosh Glitch Studio v2.6.0 — Pixel Sort, JPEG Byte-Bend, 8-Bitplane Slicer and Motion Vector Workstation">
+  <meta property="og:image:alt" content="Datamosh Glitch Studio v2.7.0 — Pixel Sort, JPEG Byte-Bend, 8-Bitplane Slicer and Motion Vector Workstation">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="Datamosh Glitch Studio v2.6.0 | Pixel Sort, Byte-Bend &amp; 8-Bitplane Synthesizer">
+  <meta name="twitter:title" content="Datamosh Glitch Studio v2.7.0 | Pixel Sort, Byte-Bend &amp; 8-Bitplane Synthesizer">
   <meta name="twitter:description" content="Zero-egress HTML5 2D Canvas and pure-Python loopback workstation for datamoshing, pixel sorting, JPEG byte-bending, and 8-bitplane slicing.">
   <meta name="twitter:image" content="https://datamosh-glitch-studio.netlify.app/assets/banner.png">
 
@@ -34,7 +34,7 @@
       {
         "@type": ["WebApplication", "SoftwareApplication"],
         "name": "Datamosh Glitch Studio",
-        "softwareVersion": "2.6.0",
+        "softwareVersion": "2.7.0",
         "url": "https://datamosh-glitch-studio.netlify.app/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Linux, macOS, Windows, Modern Browsers",
@@ -651,7 +651,7 @@
       <div>
         <div class="brand-title">DATAMOSH GLITCH STUDIO</div>
       </div>
-      <span class="badge">v2.6.0</span>
+      <span class="badge">v2.7.0</span>
       <span id="daemon-badge" class="badge badge-ok">LOCAL ENGINE</span>
     </div>
     <div class="topbar-actions">
@@ -706,6 +706,7 @@
           <button type="button" id="btn-export-webp">Export WebP</button>
           <button type="button" id="btn-record-webm" class="btn-danger">Record WebM (4s)</button>
           <button type="button" id="btn-export-json">Export Preset JSON</button>
+          <button type="button" id="btn-share-preset" title="Copy a shareable link that restores this exact preset">Copy Share Link</button>
         </div>
         <div class="toolbar-row">
           <label class="file-btn" for="import-json-input">
@@ -1483,6 +1484,38 @@
         showToast('Exported validated JSON preset');
       });
 
+      document.getElementById('btn-share-preset').addEventListener('click', () => {
+        const out = Engine.encodePresetLink(state);
+        if (!out.isValid) {
+          showToast('Cannot share: ' + out.error);
+          return;
+        }
+        const url = window.location.origin + window.location.pathname + '#p=' + out.hash;
+        try { window.location.hash = 'p=' + out.hash; } catch (_) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Share link copied')).catch(() => showToast('Share link is in the address bar'));
+        } else {
+          showToast('Share link is in the address bar');
+        }
+      });
+
+      function restoreSharedPreset() {
+        const m = (window.location.hash || '').match(/#p=([^&]+)/);
+        if (!m) return false;
+        let out;
+        try { out = Engine.decodePresetLink(m[1]); } catch (_) { return false; }
+        if (!out || !out.isValid) {
+          showToast('Shared preset ignored: ' + ((out && out.error) || 'invalid link'));
+          return false;
+        }
+        Object.assign(state, out.preset);
+        state.presetId = 'shared-link';
+        syncControlsFromState();
+        renderFrame();
+        showToast('Shared preset restored: ' + out.preset.name);
+        return true;
+      }
+
       document.getElementById('import-json-input').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -1534,7 +1567,7 @@
             const data = await res.json();
             state.daemonOnline = true;
             badge.textContent = 'API :8081 ONLINE';
-            label.textContent = `ONLINE (v${data.version || '2.6.0'})`;
+            label.textContent = `ONLINE (v${data.version || '2.7.0'})`;
             return;
           }
         } catch (_) {}
@@ -1646,7 +1679,7 @@
       if (window.createSovereignTutorial) {
         tutorial = window.createSovereignTutorial({
           toolId: 'datamosh-glitch-studio',
-          toolName: 'Datamosh Glitch Studio v2.6.0',
+          toolName: 'Datamosh Glitch Studio v2.7.0',
           tagline: 'Zero-Egress Pixel Sort, JPEG Byte-Bend & 8-Bitplane Lab',
           steps: [
             { icon: '🎨', title: 'Pick a Signal or Upload Media', desc: 'Start with SMPTE Bars, Cyber Grid, Neon Horizon, custom image upload, or live webcam capture.' },
@@ -1661,6 +1694,7 @@
 
       syncControlsFromState();
       renderFrame();
+      restoreSharedPreset();
       checkBackendHealth();
     })();
   </script>

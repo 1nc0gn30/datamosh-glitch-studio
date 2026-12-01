@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Datamosh Glitch Studio v2.6.0 — Unicode U+2800 2x4 Braille Optical-Flow & Bitplane Telemetry TUI.
+Datamosh Glitch Studio v2.7.0 — Unicode U+2800 2x4 Braille Optical-Flow & Bitplane Telemetry TUI.
 Imports real datamosh_glitch_studio engine modules and probes live 127.0.0.1:8081/health.
 Zero third-party dependencies.
 """

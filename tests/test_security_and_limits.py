@@ -1,4 +1,4 @@
-"""Security, XSS, DoS bounds, and HTTP hardening regression tests for Datamosh Glitch Studio v2.6.0."""
+"""Security, XSS, DoS bounds, and HTTP hardening regression tests for Datamosh Glitch Studio v2.7.0."""
 from __future__ import annotations
 
 import base64

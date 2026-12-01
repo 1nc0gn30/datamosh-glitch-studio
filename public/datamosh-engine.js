@@ -1,5 +1,5 @@
 /**
- * Datamosh Glitch Studio v2.6.0 — Deterministic Client Pixel & Byte-Bend Engine
+ * Datamosh Glitch Studio v2.7.0 — Deterministic Client Pixel & Byte-Bend Engine
  * 100% client-side, zero dependencies, zero network egress.
  * Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
  */
@@ -14,7 +14,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const VERSION = '2.6.0';
+  const VERSION = '2.7.0';
 
   const GLITCH_PRESETS = [
     {
@@ -545,7 +545,7 @@
 
   function serializePreset(state) {
     const clean = {
-      schema: 'datamosh-glitch-studio/preset@2.6.0',
+      schema: 'datamosh-glitch-studio/preset@2.7.0',
       name: String(state.name || 'Custom Datamosh Preset').slice(0, 64),
       sliceHeight: clamp(Math.round(Number(state.sliceHeight) || 18), 2, 128),
       shiftMax: clamp(Math.round(Number(state.shiftMax) || 0), 0, 200),
@@ -594,6 +594,41 @@
     return JSON.parse(serializePreset(parsed));
   }
 
+  const SHARE_LINK_MAX_LEN = 6000;
+
+  function encodePresetLink(state) {
+    if (!state || typeof state !== 'object' || Array.isArray(state)) {
+      return { isValid: false, error: 'encodePresetLink requires a preset state object' };
+    }
+    let json;
+    try {
+      json = serializePreset(state);
+    } catch (err) {
+      return { isValid: false, error: String((err && err.message) || err) };
+    }
+    if (json.length > SHARE_LINK_MAX_LEN) {
+      return { isValid: false, error: 'preset exceeds share-link size cap' };
+    }
+    return { isValid: true, hash: encodeURIComponent(json) };
+  }
+
+  function decodePresetLink(str) {
+    if (typeof str !== 'string' || !str) {
+      return { isValid: false, error: 'empty share string' };
+    }
+    let raw;
+    try {
+      raw = decodeURIComponent(str);
+    } catch (_) {
+      return { isValid: false, error: 'share string is not valid encoded JSON' };
+    }
+    try {
+      return { isValid: true, preset: parsePresetJson(raw) };
+    } catch (err) {
+      return { isValid: false, error: String((err && err.message) || err) };
+    }
+  }
+
   return {
     VERSION,
     GLITCH_PRESETS,
@@ -611,5 +646,7 @@
     applyPipeline,
     serializePreset,
     parsePresetJson,
+    encodePresetLink,
+    decodePresetLink,
   };
 });

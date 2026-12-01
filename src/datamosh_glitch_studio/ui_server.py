@@ -1,5 +1,5 @@
 """
-Datamosh Glitch Studio Loopback HTTP UI & REST API Server (v2.6.0).
+Datamosh Glitch Studio Loopback HTTP UI & REST API Server (v2.7.0).
 Zero third-party runtime dependencies.
 Strict loopback Host allowlist, exact-port CORS, security headers, 1 MiB body cap,
 and deterministic input validation across all codec and glitch endpoints.
@@ -37,7 +37,7 @@ from datamosh_glitch_studio.motion_vector_engine import (
 )
 from datamosh_glitch_studio.presets import PRESETS, get_preset, list_presets
 
-SERVER_VERSION = "2.6.0"
+SERVER_VERSION = "2.7.0"
 SERVER_START_TIME = time.time()
 
 MAX_BODY_BYTES = 1048576  # 1 MiB

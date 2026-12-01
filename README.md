@@ -1,12 +1,12 @@
-# Datamosh Glitch Studio (`v2.6.0`)
+# Datamosh Glitch Studio (`v2.7.0`)
 
 <p align="center">
-  <img src="assets/hero-banner.svg" alt="Datamosh Glitch Studio v2.6.0 Banner" width="100%" />
+  <img src="assets/hero-banner.svg" alt="Datamosh Glitch Studio v2.7.0 Banner" width="100%" />
 </p>
 
 Zero-egress datamosh synthesizer, luminance pixel sorter, header-safe JPEG byte-bender, true 8-bitplane slicer, Sierpinski spatial XOR engine, and macroblock optical-flow lab with a dual-theme HTML5 2D Canvas workstation (`:8081`), ZothOS CLI/Braille TUI, and 10-tool stdio Model Context Protocol (MCP) server. Zero external Python runtime dependencies.
 
-- **Version**: `2.6.0`
+- **Version**: `2.7.0`
 - **Default Loopback Endpoint**: `http://127.0.0.1:8081`
 - **Zoth Studio v2 Route**: [https://zoth.nullai.tech/tools/datamosh-glitch-studio](https://zoth.nullai.tech/tools/datamosh-glitch-studio)
 - **Author**: Neal Frazier Tech ([`@1nc0gn30`](https://github.com/1nc0gn30)) • [NullAI Platform](https://nullai.tech)
@@ -84,7 +84,7 @@ datamosh mcp
 
 | Method | Path | Description |
 | :--- | :--- | :--- |
-| `GET` / `HEAD` | `/health`, `/api/health` | Service status, `v2.6.0`, uptime, and UTC timestamp |
+| `GET` / `HEAD` | `/health`, `/api/health` | Service status, `v2.7.0`, uptime, and UTC timestamp |
 | `GET` | `/api/presets` | List registered glitch presets |
 | `GET` | `/api/diagnostics` | Runtime, platform, and preset count diagnostics |
 | `GET` | `/api/bitplane-mosaic` | Render an 8-bitplane SVG mosaic (`channel` validated against strict allowlist) |
